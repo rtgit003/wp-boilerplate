@@ -3,13 +3,14 @@ Theme Name:   Temelie
 Theme URI:    https://github.com/rtgit003/wp-boilerplate
 Author:       Sergiu Pascaru
 Author URI:   https://github.com/rtgit003
-Description:  Temă de pornire WordPress rapidă și prietenoasă cu SEO. Vite, Bootstrap 5 pe bucăți, Secure Custom Fields, fără jQuery, PageSpeed 100.
+Description:  Temelie: temă de pornire WordPress de Sergiu Pascaru. Rapidă și prietenoasă cu SEO, gândită pentru scor maxim în PageSpeed: Vite, Bootstrap 5 importat pe bucăți și curățat la build, fără jQuery, imagini WebP cu srcset, fonturi locale. Conținutul se editează din câmpuri Secure Custom Fields salvate în temă: Setări temă (contacte, rețele sociale), SEO pe fiecare pagină, prima pagină și paginile cu template, fără Gutenberg. SEO propriu, fără plugin: titlu, descriere, Open Graph, date structurate JSON-LD, sitemap. Pluginurile recomandate, cu rolul fiecăruia: Aspect → Pluginuri recomandate. Documentație: <a href="https://github.com/rtgit003/wp-boilerplate">github.com/rtgit003/wp-boilerplate</a>.
 Version:      1.0.0
 Requires at least: 6.5
 Requires PHP: 8.1
 License:      GPL-2.0-or-later
 License URI:  https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain:  boilerplate
+Tags:         custom-logo, custom-menu, featured-images, translation-ready
 */
 
 /* Styles live in src/scss and are built into dist/. This file only holds the theme header. */

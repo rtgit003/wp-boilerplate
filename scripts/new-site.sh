@@ -165,8 +165,8 @@ find "$THEME_DIR" -type f \( -name '*.php' -o -name '*.js' -o -name '*.mjs' -o -
     s/(?<![\w-])Boilerplate(?=\\|\b)/$ENV{NAMESPACE}/g;
     s/(?<!wp-)(?<![\w])boilerplate(?![\w])/$ENV{SLUG}/g;
   '
-# Theme shown as "Site title (Temelie)". Byte mode (no -CSD): the title comes from %ENV as UTF-8 bytes.
-perl -pi -e 's/^(Theme Name:\s*).*/$1$ENV{TITLE} (Temelie)/; s/^(Description:\s*).*/$1Tema site-ului $ENV{TITLE}, construit\x{c4}\x{83} pe Temelie./;' "$THEME_DIR/style.css"
+# Theme shown as "Site title (Temelie)"; only the first sentence of the description changes. Byte mode (no -CSD): the title comes from %ENV as UTF-8 bytes.
+perl -pi -e 's/^(Theme Name:\s*).*/$1$ENV{TITLE} (Temelie)/; s/^(Description:\s*)[^.]*\./$1Tema site-ului $ENV{TITLE}, construit\x{c4}\x{83} pe Temelie./;' "$THEME_DIR/style.css"
 wp theme activate "$SLUG"
 for t in $(wp theme list --field=name --status=inactive); do wp theme delete "$t" >/dev/null 2>&1 || true; done
 
