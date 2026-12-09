@@ -1,0 +1,34 @@
+// inc/Forms/ContactForm7.php — Contact Form 7 layout. Fields get Bootstrap classes in PHP.
+
+.wpcf7 .screen-reader-response {
+  @include visually-hidden;
+}
+
+.wpcf7-form {
+  .hidden-fields-container {
+    display: none;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .wpcf7-form-control-wrap {
+    display: block;
+    margin-top: .25rem;
+  }
+
+
+  .wpcf7-not-valid-tip {
+    margin-top: .25rem;
+    font-size: $small-font-size;
+    color: $danger;
+  }
+
+  .wpcf7-response-output {
+    margin: 1rem 0 0;
+    padding: .75rem 1rem;
+    border-radius: $border-radius;
+  }
+}

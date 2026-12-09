@@ -1,0 +1,24 @@
+// template-parts/sections/cta.php
+
+.section-cta {
+  padding-block: $section-spacing-y;
+  color: $white;
+  background: $primary;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__text {
+    margin: .5rem 0 0;
+    opacity: .9;
+  }
+}

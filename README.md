@@ -1,2 +1,83 @@
 # wp-boilerplate
-Custom Wordpress instance witn the lasts specifications
+
+Punctul de plecare pentru site-urile WordPress ale lui **Sergiu Pascaru**: o temă rapidă și prietenoasă cu SEO, plus
+un script care creează tot site-ul în MAMP dintr-o singură comandă.
+
+- **Temă:** Vite, Bootstrap 5 importat pe bucăți și curățat la build (PurgeCSS), fără jQuery, PHP cu namespace.
+- **Câmpuri:** Secure Custom Fields (SCF), salvate ca JSON în temă.
+- **SEO în temă:** titlu, descriere, canonical, Open Graph, JSON-LD, sitemap. Fără Yoast sau Rank Math.
+- **Viteză:** testat cu Lighthouse pe mobil, la 100 / 100 / 100 / 100 (Performance, Accessibility, Best Practices, SEO).
+
+## Site nou
+
+Din Claude Code:
+
+```
+/wp-new client.md --title "Numele clientului"
+```
+
+Sau direct:
+
+```bash
+scripts/new-site.sh client.md --title "Numele clientului"
+```
+
+Rezultatul e `http://localhost:8888/client.md`, cu:
+
+- WordPress în română, baza de date `wp_client_md` și un `wp-config.php` local (debug în log);
+- pluginurile din `plugins.txt`;
+- tema copiată în `wp-content/themes/client-md` și redenumită: namespace `ClientMd\`, funcții `client_md_*`;
+- paginile Acasă, Noutăți și Contact (cu formular), plus meniul principal;
+- `CLAUDE.md` cu regulile proiectului, `.gitignore` (doar codul nostru intră în git) și primul commit;
+- parola de admin în `.credentials.local`.
+
+Scriptul nu suprascrie nimic: se oprește dacă folderul sau baza de date există deja.
+
+Opțiuni: `--title`, `--email` (implicit `git config user.email`), `--user` (implicit utilizatorul macOS),
+`--locale` (implicit `ro_RO`), `--no-build`. Pentru MAMP cu alte setări: `MAMP_PORT`, `DB_HOST`, `DB_USER`, `DB_PASS`.
+
+### Comanda /wp-new pentru Claude Code (o singură dată)
+
+```bash
+ln -s ~/Dropbox/MAMP/htdocs/wp-boilerplate/claude/wp-new.md ~/.claude/commands/wp-new.md
+```
+
+## Structura temei
+
+Fiecare bucată are același nume în fiecare folder, ca să știi mereu unde să editezi:
+
+```
+theme/
+├── style.css  functions.php  theme.json
+├── header.php  footer.php  index.php  front-page.php  page.php  single.php  archive.php  search.php  404.php
+├── templates/                  contact.php, landing.php      (Template Name: se aleg din editor)
+├── template-parts/
+│   ├── sections/               hero.php, services.php, cta.php
+│   └── components/             card.php, breadcrumb.php, pagination.php
+├── src/
+│   ├── scss/
+│   │   ├── main.scss           ordinea fișierelor
+│   │   ├── settings/           _variables.scss (culori, fonturi), _bootstrap.scss (ce părți din Bootstrap)
+│   │   ├── base/  layout/      _header.scss ↔ header.php, _footer.scss ↔ footer.php
+│   │   ├── sections/           _hero.scss ↔ template-parts/sections/hero.php
+│   │   ├── components/         _card.scss ↔ template-parts/components/card.php
+│   │   ├── pages/              _single.scss ↔ single.php
+│   │   └── templates/          _contact.scss ↔ templates/contact.php
+│   ├── js/                     main.js + sections/, components/, templates/ (se încarcă doar unde e nevoie)
+│   ├── fonts/  images/
+├── inc/                        Core/, Seo/, Nav/, PostTypes/, Forms/, helpers.php
+└── acf-json/                   grupurile de câmpuri SCF
+```
+
+## Lucrul pe temă
+
+```bash
+npm run dev          # Vite + hot reload (WordPress îl detectează singur prin .vite-hot)
+npm run build        # dist/ pentru producție
+npm run check        # php -l pe toate fișierele + build
+npm run lighthouse -- http://localhost:8888/client.md/
+```
+
+## Licență
+
+Tema e sub GPL-2.0-or-later, ca orice temă WordPress.

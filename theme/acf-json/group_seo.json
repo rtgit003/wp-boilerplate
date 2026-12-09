@@ -1,0 +1,70 @@
+{
+    "key": "group_seo",
+    "title": "SEO",
+    "fields": [
+        {
+            "key": "field_seo_title",
+            "label": "Titlu SEO",
+            "name": "seo_title",
+            "type": "text",
+            "instructions": "Înlocuiește tot titlul din Google și din tab. Gol = titlul paginii + numele site-ului. Ideal 50–60 de caractere.",
+            "maxlength": 70
+        },
+        {
+            "key": "field_seo_description",
+            "label": "Descriere SEO",
+            "name": "seo_description",
+            "type": "textarea",
+            "instructions": "Textul de sub titlu în Google și pe Facebook. Gol = rezumatul sau începutul textului. Ideal 140–155 de caractere.",
+            "rows": 3,
+            "maxlength": 170,
+            "new_lines": ""
+        },
+        {
+            "key": "field_seo_image",
+            "label": "Imagine pentru distribuire",
+            "name": "seo_image",
+            "type": "image",
+            "instructions": "Apare când linkul e distribuit (Facebook, Telegram…). Gol = imaginea reprezentativă. Ideal 1200×630.",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": "jpg, jpeg, png, webp"
+        },
+        {
+            "key": "field_seo_noindex",
+            "label": "Ascunde din Google",
+            "name": "seo_noindex",
+            "type": "true_false",
+            "instructions": "Pagina rămâne pe site, dar nu apare în Google și nici în sitemap.",
+            "ui": 1,
+            "default_value": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "!=",
+                "value": "attachment"
+            }
+        ],
+        [
+            {
+                "param": "taxonomy",
+                "operator": "==",
+                "value": "all"
+            }
+        ]
+    ],
+    "menu_order": 100,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Titlu, descriere și imagine pentru Google și rețele sociale.",
+    "show_in_rest": 0,
+    "modified": 1765276800
+}

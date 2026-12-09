@@ -1,0 +1,31 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/theme.json",
+    "version": 3,
+    "settings": {
+        "appearanceTools": false,
+        "color": {
+            "custom": false,
+            "customGradient": false,
+            "defaultPalette": false,
+            "defaultGradients": false,
+            "palette": [
+                { "slug": "primary", "color": "#1f5eff", "name": "Principală" },
+                { "slug": "dark", "color": "#14161a", "name": "Închisă" },
+                { "slug": "light", "color": "#f4f5f7", "name": "Deschisă" }
+            ]
+        },
+        "typography": {
+            "customFontSize": false,
+            "defaultFontSizes": false,
+            "dropCap": false
+        },
+        "layout": {
+            "contentSize": "75ch",
+            "wideSize": "1320px"
+        },
+        "spacing": {
+            "padding": false,
+            "margin": false
+        }
+    }
+}

@@ -1,0 +1,21 @@
+// template-parts/components/card.php
+
+.card {
+  overflow: hidden;
+  transition: box-shadow .2s, transform .2s;
+
+  &:has(.stretched-link):hover {
+    box-shadow: $box-shadow;
+    transform: translateY(-2px);
+  }
+
+  .card-img-top {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .card-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

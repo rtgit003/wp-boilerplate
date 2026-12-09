@@ -1,0 +1,14 @@
+# Plugins installed on every new site (wordpress.org slugs), one per line.
+# A line ending in .zip is a local file, relative to this repo (paid or own plugins).
+# Lines starting with # are skipped.
+
+secure-custom-fields
+contact-form-7
+query-monitor
+svg-support
+
+# Optional, uncomment when a project needs them:
+# fastdup
+# wp-mail-smtp
+# redirection
+# woocommerce

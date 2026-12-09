@@ -1,0 +1,28 @@
+// footer.php — site footer.
+
+.site-footer {
+  margin-top: $section-spacing-y;
+  padding-block: 3rem 1.5rem;
+  color: rgba($white, .8);
+  background: $dark;
+
+  a {
+    color: $white;
+  }
+
+  &__name {
+    font-weight: 700;
+    color: $white;
+  }
+
+  &__menu li {
+    display: inline-block;
+    margin-left: 1rem;
+  }
+
+  &__copy {
+    margin: 2rem 0 0;
+    font-size: $small-font-size;
+    opacity: .7;
+  }
+}

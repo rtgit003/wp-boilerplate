@@ -1,0 +1,30 @@
+// Order of the whole stylesheet. Each file maps 1:1 to a PHP file:
+// sections/_hero.scss <-> template-parts/sections/hero.php, templates/_contact.scss <-> templates/contact.php …
+// Add a new file here when you add a section, component, page or template.
+
+@import "settings/bootstrap"; // variables + the Bootstrap parts we use
+
+@import "base/base";
+@import "base/content";
+
+@import "layout/header";
+@import "layout/footer";
+
+@import "components/card";
+@import "components/breadcrumb";
+@import "components/pagination";
+@import "components/contact-form-7";
+
+@import "sections/hero";
+@import "sections/services";
+@import "sections/cta";
+
+@import "pages/front-page";
+@import "pages/page";
+@import "pages/single";
+@import "pages/archive";
+@import "pages/search";
+@import "pages/404";
+
+@import "templates/contact";
+@import "templates/landing";

@@ -1,0 +1,63 @@
+// header.php — site header and main menu.
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: $zindex-sticky;
+  background: $white;
+  border-bottom: 1px solid $border-color;
+
+  .navbar-brand {
+    font-weight: 700;
+  }
+
+  .site-logo {
+    width: auto;
+    max-height: 48px;
+  }
+
+  // Submenu button next to a parent link (see inc/Nav/NavWalker.php).
+  .nav-item.dropdown {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .submenu-toggle {
+    padding: .25rem .5rem;
+    background: none;
+    border: 0;
+
+    span {
+      display: block;
+      width: .5rem;
+      height: .5rem;
+      border-right: 2px solid currentcolor;
+      border-bottom: 2px solid currentcolor;
+      transform: rotate(45deg);
+      transition: transform .2s;
+    }
+
+    &[aria-expanded="true"] span {
+      transform: rotate(-135deg);
+    }
+  }
+
+  .dropdown-menu {
+    flex-basis: 100%;
+  }
+
+  @include media-breakpoint-up(lg) {
+    .dropdown-menu {
+      top: 100%;
+      left: 0;
+    }
+
+    // Open on hover and keyboard focus too, not only on click.
+    .dropdown:hover > .dropdown-menu,
+    .dropdown:focus-within > .dropdown-menu {
+      display: block;
+    }
+  }
+}

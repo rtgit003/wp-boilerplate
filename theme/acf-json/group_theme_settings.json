@@ -1,0 +1,53 @@
+{
+    "key": "group_theme_settings",
+    "title": "Setări temă",
+    "fields": [
+        { "key": "field_ts_tab_contact", "label": "Contacte", "name": "", "type": "tab", "placement": "top" },
+        { "key": "field_contact_phone", "label": "Telefon", "name": "contact_phone", "type": "text", "placeholder": "+373 22 000 000" },
+        { "key": "field_contact_email", "label": "Email", "name": "contact_email", "type": "email" },
+        { "key": "field_contact_address", "label": "Adresă", "name": "contact_address", "type": "textarea", "rows": 2, "new_lines": "br" },
+        { "key": "field_ts_tab_social", "label": "Rețele sociale", "name": "", "type": "tab", "placement": "top" },
+        { "key": "field_social_facebook", "label": "Facebook", "name": "social_facebook", "type": "url" },
+        { "key": "field_social_instagram", "label": "Instagram", "name": "social_instagram", "type": "url" },
+        { "key": "field_social_linkedin", "label": "LinkedIn", "name": "social_linkedin", "type": "url" },
+        { "key": "field_social_youtube", "label": "YouTube", "name": "social_youtube", "type": "url" },
+        { "key": "field_social_tiktok", "label": "TikTok", "name": "social_tiktok", "type": "url" },
+        { "key": "field_ts_tab_seo", "label": "SEO", "name": "", "type": "tab", "placement": "top" },
+        {
+            "key": "field_org_name",
+            "label": "Numele organizației",
+            "name": "org_name",
+            "type": "text",
+            "instructions": "Pentru Google (date structurate). Gol = numele site-ului."
+        },
+        {
+            "key": "field_seo_default_image",
+            "label": "Imagine implicită pentru distribuire",
+            "name": "seo_default_image",
+            "type": "image",
+            "instructions": "Folosită când pagina nu are altă imagine. Ideal 1200×630.",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "theme-settings"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1765276800
+}

@@ -1,0 +1,52 @@
+// Global basics that are not Bootstrap: skip link, images, WordPress core classes.
+
+.skip-link:focus {
+  position: fixed !important;
+  top: .5rem;
+  left: .5rem;
+  z-index: 1080;
+  padding: .5rem 1rem;
+  background: $white;
+  border-radius: $border-radius;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+// Footer always at the bottom: the page is at least one screen tall and <main> takes
+// the free space, however little content there is.
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px));
+  min-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
+}
+
+.site-main {
+  flex: 1 0 auto;
+}
+
+.page-title {
+  margin-block: 1rem 1.5rem;
+}
+
+.section-title {
+  margin-bottom: 2rem;
+}
+
+// WordPress core classes
+.screen-reader-text {
+  @include visually-hidden;
+}
+
+.alignleft { float: left; margin: 0 1.5rem 1rem 0; }
+.alignright { float: right; margin: 0 0 1rem 1.5rem; }
+.aligncenter { display: block; margin-inline: auto; }
+
+.wp-caption-text,
+figcaption {
+  font-size: $small-font-size;
+  color: $secondary;
+}

@@ -1,0 +1,11 @@
+// 404.php
+
+.page-404 {
+  padding-block: $section-spacing-y;
+  text-align: center;
+
+  .search-form {
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+}

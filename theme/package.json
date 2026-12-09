@@ -1,0 +1,24 @@
+{
+  "name": "boilerplate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fast, SEO-friendly WordPress starter theme: Vite, modular Bootstrap 5, SCF.",
+  "author": "Sergiu Pascaru (https://github.com/rtgit003)",
+  "homepage": "https://github.com/rtgit003/wp-boilerplate",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "node scripts/check.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "devDependencies": {
+    "@fullhuman/postcss-purgecss": "^9.1.0",
+    "sass": "^1.93.0",
+    "vite": "^8.0.0"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9"
+  }
+}

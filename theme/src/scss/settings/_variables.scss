@@ -1,0 +1,36 @@
+// Site look: colors, fonts, spacing. These override Bootstrap's defaults.
+// Full list of what can be changed: node_modules/bootstrap/scss/_variables.scss
+
+// Colors
+$primary:   #1f5eff;
+$secondary: #5b6472;
+$dark:      #14161a;
+$light:     #f4f5f7;
+$body-color: #1d2026;
+
+// Fonts. System fonts by default (zero downloads). For a web font, add it in
+// inc/Core/Fonts.php and put its name first here.
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-weight: 700;
+$font-size-base: 1rem;
+$line-height-base: 1.6;
+
+// Layout
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px
+);
+$grid-gutter-width: 1.5rem;
+$border-radius: .5rem;
+
+// Output size: features we do not use.
+$enable-dark-mode: false;
+$enable-smooth-scroll: true;
+$enable-negative-margins: false;
+$enable-cssgrid: false;
+
+// Section spacing used by every section-* block.
+$section-spacing-y: clamp(3rem, 6vw, 6rem);
