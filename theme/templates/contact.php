@@ -2,7 +2,8 @@
 /**
  * Template Name: Contact
  *
- * Page text (with the [contact-form-7] shortcode) + contact data from "Setări temă".
+ * Built from fields (no block editor, see inc/Admin/Editor.php): intro text and the
+ * Contact Form 7 form from "Pagina Contact", contact data from "Setări temă".
  * Styles: src/scss/templates/_contact.scss.
  *
  * @package Boilerplate
@@ -15,6 +16,8 @@ get_header();
 $phone   = (string) boilerplate_option( 'contact_phone' );
 $email   = (string) boilerplate_option( 'contact_email' );
 $address = (string) boilerplate_option( 'contact_address' );
+$intro   = (string) boilerplate_field( 'contact_intro' );
+$form_id = (int) boilerplate_field( 'contact_form' );
 
 while ( have_posts() ) :
 	the_post();
@@ -24,8 +27,15 @@ while ( have_posts() ) :
 		<h1 class="page-title"><?php the_title(); ?></h1>
 
 		<div class="row g-5">
-			<div class="col-lg-7 entry-content">
-				<?php the_content(); ?>
+			<div class="col-lg-7">
+				<?php if ( $intro ) : ?>
+					<div class="template-contact__intro"><?php echo wp_kses_post( $intro ); ?></div>
+				<?php endif; ?>
+				<?php
+				if ( $form_id && 'wpcf7_contact_form' === get_post_type( $form_id ) ) {
+					echo do_shortcode( sprintf( '[contact-form-7 id="%d"]', $form_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- CF7 output.
+				}
+				?>
 			</div>
 			<aside class="col-lg-5">
 				<dl class="template-contact__details">

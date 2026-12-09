@@ -63,8 +63,9 @@ final class Data {
 				$text = $object->description;
 			}
 		}
-		if ( '' === trim( $text ) && ( is_front_page() || is_home() ) ) {
-			$text = (string) get_bloginfo( 'description' );
+		// Home page and listings without a text of their own: the default from "Setări temă".
+		if ( '' === trim( $text ) && ( is_front_page() || ! is_singular() ) ) {
+			$text = (string) self::option( 'seo_default_description' ) ?: (string) get_bloginfo( 'description' );
 		}
 
 		$text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( strip_shortcodes( $text ) ) ) );

@@ -4,7 +4,9 @@ Site WordPress creat din [wp-boilerplate](https://github.com/rtgit003/wp-boilerp
 
 - **Local:** {{URL}} (MAMP) · admin: `{{URL}}/wp-admin/` · datele de acces în `.credentials.local`
 - **DB:** `{{DB_NAME}}` · **Tema:** `wp-content/themes/{{SLUG}}/` · namespace PHP `{{NAMESPACE}}\` · prefix funcții `{{PREFIX}}_`
-- **Pluginuri:** Secure Custom Fields (SCF), Contact Form 7, Query Monitor, SVG Support. Fără ACF Pro, fără WPML, fără Yoast.
+- **Pluginuri:** Secure Custom Fields (SCF, necesar), Contact Form 7, Query Monitor (doar local). Recomandate, cu motivul
+  fiecăruia: *Aspect → Pluginuri recomandate* (`inc/Admin/Plugins.php`): BiscuitWP (acord cookie-uri), pluginul multilingv
+  propriu. Fără ACF Pro, fără WPML, fără Yoast.
 
 ## Reguli de lucru (obligatorii)
 
@@ -21,7 +23,10 @@ Site WordPress creat din [wp-boilerplate](https://github.com/rtgit003/wp-boilerp
    - `front-page.php`, `single.php`… ↔ `src/scss/pages/_front-page.scss`, `_single.scss`…
    - `header.php` / `footer.php` ↔ `src/scss/layout/_header.scss` / `_footer.scss`
    Un fișier SCSS nou se adaugă în `src/scss/main.scss`. Fiecare fișier începe cu un comentariu care numește perechea lui.
-4. **Cod în engleză** (fișiere, clase, funcții, comentarii). **Texte pentru oameni în română**, prin `__()` / `esc_html_e()`
+4. **Template-urile din `templates/` se completează din câmpuri, fără Gutenberg** (`inc/Admin/Editor.php`), la fel ca prima
+   pagină. Un template nou primește grupul lui de câmpuri SCF (locație: *Page Template*). Doar dacă template-ul chiar
+   are nevoie de editorul de blocuri, pune în antet `Editor: yes` (ca `templates/landing.php`).
+5. **Cod în engleză** (fișiere, clase, funcții, comentarii). **Texte pentru oameni în română**, prin `__()` / `esc_html_e()`
    cu text domain `{{SLUG}}` (vor fi traduse de pluginul multilingv propriu).
 
 ## Comenzi (din `wp-content/themes/{{SLUG}}/`)
@@ -31,6 +36,7 @@ npm run dev        # Vite pe :5173, hot reload; PHP salvat = pagina se reîncarc
 npm run build      # dist/ pentru producție (obligatoriu înainte de deploy; dist/ nu e în git)
 npm run check      # php -l pe toate fișierele + build
 npm run lighthouse -- {{URL}}/   # scor mobil, ca PageSpeed; eșuează sub 90 (SEO sub 95)
+npm run screenshot -- {{URL}}/   # screenshot.png din prima pagină (când designul e gata)
 ```
 
 DEV vs PROD: cât timp rulează `npm run dev` există fișierul `.vite-hot` și WordPress încarcă de pe Vite.
@@ -49,8 +55,11 @@ Altfel încarcă din `dist/` după `dist/.vite/manifest.json` (`inc/Core/Assets.
 
 - Grupurile de câmpuri se salvează automat ca JSON în `acf-json/` și intră în git. După un pull: *Câmpuri personalizate →
   Sincronizare*.
-- „Setări temă" (pagină de opțiuni): contacte, rețele sociale, nume organizație, imagine implicită pentru distribuire.
+- „Setări temă" (pagină de opțiuni): contacte, rețele sociale, nume organizație, imagine și descriere implicite (SEO).
 - „SEO" pe orice pagină, articol și termen: `seo_title`, `seo_description`, `seo_image`, `seo_noindex`.
+- **Admin compact:** câmpurile scurte (text, email, telefon, link, URL, imagine, da/nu) stau câte 2–3 pe rând, prin
+  lățimea câmpului (`"wrapper": {"width": "50"}` / `"33"`). Pe tot rândul doar textele lungi, editoarele și repeater-ele.
+  Câmpurile legate stau unul lângă altul (titlu + buton, text + imagine).
 
 ## Performanță (PageSpeed 90+) — de respectat la fiecare schimbare
 

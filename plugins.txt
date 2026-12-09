@@ -1,14 +1,23 @@
-# Plugins installed on every new site (wordpress.org slugs), one per line.
-# A line ending in .zip is a local file, relative to this repo (paid or own plugins).
+# Plugins that /wp-new installs and activates on every new site.
+# One per line: a wordpress.org slug, a .zip URL, or a .zip path relative to this repo.
 # Lines starting with # are skipped.
+#
+# The same list, with the reason for each plugin, is in the theme's admin:
+# Appearance > Pluginuri recomandate (inc/Admin/Plugins.php). Anything left out here
+# can be installed from there with one click.
 
+# Required: the theme's fields (theme settings, SEO, home and Contact pages).
 secure-custom-fields
-contact-form-7
-query-monitor
-svg-support
 
-# Optional, uncomment when a project needs them:
+# Recommended
+contact-form-7
+
+# Development (deactivate on production)
+query-monitor
+
+# Uncomment when the site needs it:
+# https://github.com/rtdesignstudio/biscuitwp/releases/latest/download/biscuitwp.zip
+# svg-support
 # fastdup
 # wp-mail-smtp
 # redirection
-# woocommerce

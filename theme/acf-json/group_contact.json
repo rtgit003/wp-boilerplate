@@ -1,0 +1,48 @@
+{
+    "key": "group_contact",
+    "title": "Pagina Contact",
+    "fields": [
+        {
+            "key": "field_contact_intro",
+            "label": "Text introductiv",
+            "name": "contact_intro",
+            "type": "textarea",
+            "instructions": "Una-două fraze deasupra formularului.",
+            "rows": 3,
+            "new_lines": "wpautop",
+            "wrapper": { "width": "70" }
+        },
+        {
+            "key": "field_contact_form",
+            "label": "Formular",
+            "name": "contact_form",
+            "type": "post_object",
+            "instructions": "Din Contact → Formulare de contact.",
+            "post_type": ["wpcf7_contact_form"],
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 1,
+            "ui": 1,
+            "wrapper": { "width": "30" }
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "templates/contact.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1765280000
+}

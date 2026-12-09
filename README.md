@@ -1,6 +1,6 @@
 # wp-boilerplate
 
-Punctul de plecare pentru site-urile WordPress ale lui **Sergiu Pascaru**: o temă rapidă și prietenoasă cu SEO, plus
+Punctul de plecare pentru site-urile WordPress ale lui **Sergiu Pascaru**: tema **Temelie**, rapidă și prietenoasă cu SEO, plus
 un script care creează tot site-ul în MAMP dintr-o singură comandă.
 
 - **Temă:** Vite, Bootstrap 5 importat pe bucăți și curățat la build (PurgeCSS), fără jQuery, PHP cu namespace.
@@ -27,9 +27,23 @@ Rezultatul e `http://localhost:8888/client.md`, cu:
 - WordPress în română, baza de date `wp_client_md` și un `wp-config.php` local (debug în log);
 - pluginurile din `plugins.txt`;
 - tema copiată în `wp-content/themes/client-md` și redenumită: namespace `ClientMd\`, funcții `client_md_*`;
-- paginile Acasă, Noutăți și Contact (cu formular), plus meniul principal;
+- paginile Acasă, Noutăți și Contact (cu formular), plus meniul principal; prima pagină și template-urile din
+  `templates/` se completează din câmpuri, fără Gutenberg;
 - `CLAUDE.md` cu regulile proiectului, `.gitignore` (doar codul nostru intră în git) și primul commit;
 - parola de admin în `.credentials.local`.
+
+### Ordinea instalării
+
+1. WordPress (în română), `wp-config.php` local și baza de date.
+2. Setările: fus orar, permalinks, comentarii închise, conținutul demo șters.
+3. Pluginurile din `plugins.txt`, cu traducerile lor, apoi activarea. Implicit: SCF, Contact Form 7, Query Monitor.
+4. Tema: copiată, redenumită, activată, `npm install` și build.
+5. Paginile Acasă, Noutăți și Contact, plus meniul.
+6. `CLAUDE.md`, `.gitignore`, primul commit.
+
+Restul pluginurilor (BiscuitWP pentru cookie-uri, pluginul multilingv, SVG Support) se instalează cu un click din
+*Aspect → Pluginuri recomandate*, unde scrie și de ce e nevoie de fiecare. Dacă SCF lipsește, adminul afișează un
+avertisment.
 
 Scriptul nu suprascrie nimic: se oprește dacă folderul sau baza de date există deja.
 
@@ -76,6 +90,7 @@ npm run dev          # Vite + hot reload (WordPress îl detectează singur prin 
 npm run build        # dist/ pentru producție
 npm run check        # php -l pe toate fișierele + build
 npm run lighthouse -- http://localhost:8888/client.md/
+npm run screenshot -- http://localhost:8888/client.md/   # screenshot.png al temei, din prima pagină
 ```
 
 ## Licență

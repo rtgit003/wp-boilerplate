@@ -8,7 +8,22 @@
             "name": "seo_title",
             "type": "text",
             "instructions": "Înlocuiește tot titlul din Google și din tab. Gol = titlul paginii + numele site-ului. Ideal 50–60 de caractere.",
-            "maxlength": 70
+            "maxlength": 70,
+            "wrapper": {
+                "width": "75"
+            }
+        },
+        {
+            "key": "field_seo_noindex",
+            "label": "Ascunde din Google",
+            "name": "seo_noindex",
+            "type": "true_false",
+            "instructions": "Pagina rămâne pe site, dar nu apare în Google și nici în sitemap.",
+            "ui": 1,
+            "default_value": 0,
+            "wrapper": {
+                "width": "25"
+            }
         },
         {
             "key": "field_seo_description",
@@ -18,7 +33,10 @@
             "instructions": "Textul de sub titlu în Google și pe Facebook. Gol = rezumatul sau începutul textului. Ideal 140–155 de caractere.",
             "rows": 3,
             "maxlength": 170,
-            "new_lines": ""
+            "new_lines": "",
+            "wrapper": {
+                "width": "75"
+            }
         },
         {
             "key": "field_seo_image",
@@ -29,16 +47,10 @@
             "return_format": "id",
             "preview_size": "medium",
             "library": "all",
-            "mime_types": "jpg, jpeg, png, webp"
-        },
-        {
-            "key": "field_seo_noindex",
-            "label": "Ascunde din Google",
-            "name": "seo_noindex",
-            "type": "true_false",
-            "instructions": "Pagina rămâne pe site, dar nu apare în Google și nici în sitemap.",
-            "ui": 1,
-            "default_value": 0
+            "mime_types": "jpg, jpeg, png, webp",
+            "wrapper": {
+                "width": "25"
+            }
         }
     ],
     "location": [
@@ -66,5 +78,5 @@
     "active": true,
     "description": "Titlu, descriere și imagine pentru Google și rețele sociale.",
     "show_in_rest": 0,
-    "modified": 1765276800
+    "modified": 1796806859
 }

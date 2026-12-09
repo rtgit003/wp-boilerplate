@@ -2,23 +2,111 @@
     "key": "group_theme_settings",
     "title": "Setări temă",
     "fields": [
-        { "key": "field_ts_tab_contact", "label": "Contacte", "name": "", "type": "tab", "placement": "top" },
-        { "key": "field_contact_phone", "label": "Telefon", "name": "contact_phone", "type": "text", "placeholder": "+373 22 000 000" },
-        { "key": "field_contact_email", "label": "Email", "name": "contact_email", "type": "email" },
-        { "key": "field_contact_address", "label": "Adresă", "name": "contact_address", "type": "textarea", "rows": 2, "new_lines": "br" },
-        { "key": "field_ts_tab_social", "label": "Rețele sociale", "name": "", "type": "tab", "placement": "top" },
-        { "key": "field_social_facebook", "label": "Facebook", "name": "social_facebook", "type": "url" },
-        { "key": "field_social_instagram", "label": "Instagram", "name": "social_instagram", "type": "url" },
-        { "key": "field_social_linkedin", "label": "LinkedIn", "name": "social_linkedin", "type": "url" },
-        { "key": "field_social_youtube", "label": "YouTube", "name": "social_youtube", "type": "url" },
-        { "key": "field_social_tiktok", "label": "TikTok", "name": "social_tiktok", "type": "url" },
-        { "key": "field_ts_tab_seo", "label": "SEO", "name": "", "type": "tab", "placement": "top" },
+        {
+            "key": "field_ts_tab_contact",
+            "label": "Contacte",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_contact_phone",
+            "label": "Telefon",
+            "name": "contact_phone",
+            "type": "text",
+            "placeholder": "+373 22 000 000",
+            "wrapper": {
+                "width": "33"
+            }
+        },
+        {
+            "key": "field_contact_email",
+            "label": "Email",
+            "name": "contact_email",
+            "type": "email",
+            "wrapper": {
+                "width": "33"
+            }
+        },
+        {
+            "key": "field_contact_address",
+            "label": "Adresă",
+            "name": "contact_address",
+            "type": "textarea",
+            "rows": 1,
+            "new_lines": "br",
+            "wrapper": {
+                "width": "34"
+            }
+        },
+        {
+            "key": "field_ts_tab_social",
+            "label": "Rețele sociale",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_social_facebook",
+            "label": "Facebook",
+            "name": "social_facebook",
+            "type": "url",
+            "wrapper": {
+                "width": "33"
+            }
+        },
+        {
+            "key": "field_social_instagram",
+            "label": "Instagram",
+            "name": "social_instagram",
+            "type": "url",
+            "wrapper": {
+                "width": "33"
+            }
+        },
+        {
+            "key": "field_social_linkedin",
+            "label": "LinkedIn",
+            "name": "social_linkedin",
+            "type": "url",
+            "wrapper": {
+                "width": "34"
+            }
+        },
+        {
+            "key": "field_social_youtube",
+            "label": "YouTube",
+            "name": "social_youtube",
+            "type": "url",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_social_tiktok",
+            "label": "TikTok",
+            "name": "social_tiktok",
+            "type": "url",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_ts_tab_seo",
+            "label": "SEO",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
         {
             "key": "field_org_name",
             "label": "Numele organizației",
             "name": "org_name",
             "type": "text",
-            "instructions": "Pentru Google (date structurate). Gol = numele site-ului."
+            "instructions": "Pentru Google (date structurate). Gol = numele site-ului.",
+            "wrapper": {
+                "width": "50"
+            }
         },
         {
             "key": "field_seo_default_image",
@@ -28,7 +116,20 @@
             "instructions": "Folosită când pagina nu are altă imagine. Ideal 1200×630.",
             "return_format": "id",
             "preview_size": "medium",
-            "library": "all"
+            "library": "all",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_seo_default_description",
+            "label": "Descriere implicită",
+            "name": "seo_default_description",
+            "type": "textarea",
+            "instructions": "Pentru prima pagină și listări, când nu au descrierea lor. Ideal 140–155 de caractere.",
+            "rows": 2,
+            "maxlength": 170,
+            "new_lines": ""
         }
     ],
     "location": [
@@ -49,5 +150,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1765276800
+    "modified": 1796806884
 }

@@ -134,7 +134,10 @@ PLUGINS=()
 while IFS= read -r line; do
   line="${line%%#*}"; line="$(echo "$line" | xargs)"
   [[ -z "$line" ]] && continue
-  if [[ "$line" == *.zip ]]; then
+  if [[ "$line" == http*://*.zip ]]; then
+    wp plugin install "$line"
+    PLUGINS+=("$(basename "$line" .zip)")
+  elif [[ "$line" == *.zip ]]; then
     wp plugin install "$BOILERPLATE/$line"
     PLUGINS+=("$(unzip -Z1 "$BOILERPLATE/$line" | head -1 | cut -d/ -f1)")
   else
@@ -162,7 +165,8 @@ find "$THEME_DIR" -type f \( -name '*.php' -o -name '*.js' -o -name '*.mjs' -o -
     s/(?<![\w-])Boilerplate(?=\\|\b)/$ENV{NAMESPACE}/g;
     s/(?<!wp-)(?<![\w])boilerplate(?![\w])/$ENV{SLUG}/g;
   '
-perl -CSD -pi -e 's/^(Theme Name:\s*).*/$1$ENV{TITLE}/; s/^(Description:\s*).*/$1 . "Theme for $ENV{TITLE}."/e;' "$THEME_DIR/style.css"
+# Theme shown as "Site title (Temelie)". Byte mode (no -CSD): the title comes from %ENV as UTF-8 bytes.
+perl -pi -e 's/^(Theme Name:\s*).*/$1$ENV{TITLE} (Temelie)/; s/^(Description:\s*).*/$1Tema site-ului $ENV{TITLE}, construit\x{c4}\x{83} pe Temelie./;' "$THEME_DIR/style.css"
 wp theme activate "$SLUG"
 for t in $(wp theme list --field=name --status=inactive); do wp theme delete "$t" >/dev/null 2>&1 || true; done
 
@@ -176,10 +180,15 @@ fi
 step "Pages and menu"
 HOME_ID="$(wp post create --post_type=page --post_status=publish --post_title='Acasă' --porcelain)"
 NEWS_ID="$(wp post create --post_type=page --post_status=publish --post_title='Noutăți' --post_name='noutati' --porcelain)"
+CONTACT_ID="$(wp post create --post_type=page --post_status=publish --post_title='Contact' --page_template='templates/contact.php' --porcelain)"
+# Contact is built from fields (no block editor): intro text + the CF7 form.
 FORM_ID="$(wp post list --post_type=wpcf7_contact_form --field=ID --posts_per_page=1 2>/dev/null | head -1 || true)"
-CONTACT_CONTENT="<p>Scrie-ne și îți răspundem în cel mai scurt timp.</p>"
-[[ -n "$FORM_ID" ]] && CONTACT_CONTENT+=$'\n\n'"[contact-form-7 id=\"$FORM_ID\"]"
-CONTACT_ID="$(wp post create --post_type=page --post_status=publish --post_title='Contact' --post_content="$CONTACT_CONTENT" --page_template='templates/contact.php' --porcelain)"
+wp post meta update "$CONTACT_ID" contact_intro "Scrie-ne și îți răspundem în cel mai scurt timp." >/dev/null
+wp post meta update "$CONTACT_ID" _contact_intro field_contact_intro >/dev/null
+if [[ -n "$FORM_ID" ]]; then
+  wp post meta update "$CONTACT_ID" contact_form "$FORM_ID" >/dev/null
+  wp post meta update "$CONTACT_ID" _contact_form field_contact_form >/dev/null
+fi
 
 wp option update show_on_front page
 wp option update page_on_front "$HOME_ID"
@@ -193,7 +202,7 @@ wp menu location assign principal primary
 
 step "CLAUDE.md, .gitignore, git"
 export URL DB_NAME
-perl -CSD -pe '
+perl -pe '
   s/\{\{TITLE\}\}/$ENV{TITLE}/g; s/\{\{SLUG\}\}/$ENV{SLUG}/g; s/\{\{PREFIX\}\}/$ENV{PREFIX}/g;
   s/\{\{NAMESPACE\}\}/$ENV{NAMESPACE}/g; s/\{\{URL\}\}/$ENV{URL}/g; s/\{\{DB_NAME\}\}/$ENV{DB_NAME}/g;
 ' < "$BOILERPLATE/claude/CLAUDE.md.tpl" > "$SITE/CLAUDE.md"

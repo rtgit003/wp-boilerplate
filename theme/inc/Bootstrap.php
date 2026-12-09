@@ -32,6 +32,8 @@ final class Bootstrap {
 		Seo\Sitemap::class,
 		PostTypes\Registry::class,
 		Forms\ContactForm7::class,
+		Admin\Plugins::class,
+		Admin\Editor::class,
 	);
 
 	public static function run(): void {

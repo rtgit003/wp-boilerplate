@@ -1,8 +1,10 @@
 <?php
 /**
  * Template Name: Landing
+ * Editor: yes
  *
- * Full-width page without breadcrumb or title: the content is the whole page.
+ * Full-width page without breadcrumb or title: the content is the whole page,
+ * built in the block editor ("Editor: yes" keeps Gutenberg on this template).
  * Styles: src/scss/templates/_landing.scss.
  *
  * @package Boilerplate
