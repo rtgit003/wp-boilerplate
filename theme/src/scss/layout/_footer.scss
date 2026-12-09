@@ -2,6 +2,12 @@
 
 .site-footer {
   margin-top: $section-spacing-y;
+
+  // A page that ends with a full-width section (section-cta…) meets the footer without a gap.
+  .site-main:has(> [class^="section-"]:last-child) + & {
+    margin-top: 0;
+  }
+
   padding-block: 3rem 1.5rem;
   color: rgba($white, .8);
   background: $dark;
