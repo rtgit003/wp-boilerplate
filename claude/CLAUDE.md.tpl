@@ -80,7 +80,8 @@ Altfel încarcă din `dist/` după `dist/.vite/manifest.json` (`inc/Core/Assets.
   Pozele din carduri au oricum `fetchpriority="low"`.
 - **Hero:** pe telefon primește o imagine verticală (`hero-mobile`, decupată automat din mijloc); dacă subiectul nu e
   la mijloc, se completează câmpul „Imagine pentru telefon”. Calitatea pozelor hero: `Images::HERO_QUALITY`
-  (70; 55 dacă peste poză e un gradient închis), apoi `wp media regenerate`.
+  (80 implicit; doar pe o pagină grea care nu ajunge la 100 și are gradient închis peste poză: 55–65), apoi
+  `wp media regenerate`.
 - Video de fundal (câmpurile hero_video): pornește la prima interacțiune, nu singur după încărcare; altfel devine
   el LCP-ul, cu secunde mai târziu.
 - Elementele create doar din JS (de ex. `canvas` din three.js) se stilizează prin **clasă**, nu prin etichetă: PurgeCSS

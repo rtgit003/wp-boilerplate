@@ -20,11 +20,12 @@ final class Images {
 	public const QUALITY = 80;
 
 	/**
-	 * WebP quality for the hero sizes (the page's LCP image). 70 is safe for any design;
-	 * with a dark overlay or text over the photo, 55 is not noticeable and saves ~half.
-	 * Regenerate after changing it: wp media regenerate --image_size=hero-lg (etc.).
+	 * WebP quality for the hero sizes (the page's LCP image). 80 = full quality, same as
+	 * the rest. On a heavy page that misses 100 in PageSpeed, a dark overlay or text over
+	 * the photo hides 55-65 well and roughly halves the file.
+	 * Regenerate after changing it: wp media regenerate.
 	 */
-	public const HERO_QUALITY = 70;
+	public const HERO_QUALITY = 80;
 
 	/** Sizes that get HERO_QUALITY (inc/Core/Setup.php). */
 	private const HERO_SIZES = array( array( 1920, 900 ), array( 1280, 600 ), array( 960, 450 ), array( 720, 1080 ), array( 480, 720 ) );
