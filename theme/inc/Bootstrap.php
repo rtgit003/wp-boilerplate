@@ -34,6 +34,7 @@ final class Bootstrap {
 		Forms\ContactForm7::class,
 		Admin\Plugins::class,
 		Admin\Editor::class,
+		Admin\ThemeDetails::class,
 	);
 
 	public static function run(): void {
