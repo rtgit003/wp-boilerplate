@@ -92,10 +92,13 @@ cat > "$SITE/wp-cli.yml" <<YML
 apache_modules:
   - mod_rewrite
 
-# Production server over SSH (fill in, then: wp @live plugin list).
+# Production server over SSH. Fill it in once; then
+#   wp @live plugin list                      runs WP-CLI on the server
+#   npm run deploy (in the theme folder)      uploads the theme there (dry run; add -- --go)
+# Format: host-alias/absolute/path/to/public_html  (user@host:port/path also works).
 # The SSH host, user and key belong in ~/.ssh/config, never here.
 # @live:
-#   ssh: host-alias/path/to/public_html
+#   ssh: host-alias/home/user/domains/site.md/public_html
 YML
 
 wp config create --dbname="$DB_NAME" --dbuser="$DB_USER" --dbpass="$DB_PASS" --dbhost="$DB_HOST" \

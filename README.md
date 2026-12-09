@@ -93,7 +93,34 @@ npm run build        # dist/ pentru producție
 npm run check        # php -l pe toate fișierele + build
 npm run lighthouse -- http://localhost:8888/client.md/
 npm run screenshot -- http://localhost:8888/client.md/   # screenshot.png al temei, din prima pagină
+npm run deploy                   # verificare + build, apoi arată ce s-ar urca (mod de probă)
+npm run deploy -- --go           # urcă tema pe server
 ```
+
+## Deploy
+
+Serverul se completează o singură dată în `wp-cli.yml`, în rădăcina site-ului:
+
+```yaml
+@live:
+  ssh: host-alias/home/user/domains/client.md/public_html
+```
+
+`host-alias` e un `Host` din `~/.ssh/config` (cu user, port și cheie); în proiect nu ajunge nicio parolă. Același
+alias merge și pentru `wp @live …`.
+
+`npm run deploy` rulează `npm run check` (php -l + build), apoi `rsync` doar pentru tema din
+`wp-content/themes/<temă>/`: fără `node_modules`, surse SCSS/JS, scripturi și configurări; fișiere 644, foldere 755.
+Implicit e mod de probă; `-- --go` urcă de-adevăratelea, iar la final golește cache-ul cu `wp @live cache flush`.
+
+| Opțiune | Ce face |
+|---|---|
+| `--go` | urcă de-adevăratelea |
+| `--delete` | șterge de pe server fișierele temei care nu mai există local (altfel rămân) |
+| `--target host:/cale` | altă destinație (de ex. un server de test) sau un folder local |
+| `--skip-check` | sare peste verificare și build (doar dacă tocmai le-ai rulat) |
+
+Deploy-ul refuză să pornească dacă rulează `npm run dev`.
 
 ## Licență
 

@@ -12,7 +12,8 @@
     "build": "vite build",
     "check": "node scripts/check.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "screenshot": "node scripts/screenshot.mjs"
+    "screenshot": "node scripts/screenshot.mjs",
+    "deploy": "node scripts/deploy.mjs"
   },
   "devDependencies": {
     "@fullhuman/postcss-purgecss": "^9.1.0",

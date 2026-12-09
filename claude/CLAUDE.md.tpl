@@ -37,7 +37,14 @@ npm run build      # dist/ pentru producție (obligatoriu înainte de deploy; di
 npm run check      # php -l pe toate fișierele + build
 npm run lighthouse -- {{URL}}/   # scor mobil, ca PageSpeed; eșuează sub 90 (SEO sub 95)
 npm run screenshot -- {{URL}}/   # screenshot.png din prima pagină (când designul e gata)
+npm run deploy                   # check + build, apoi arată ce s-ar urca pe server (fără să urce)
+npm run deploy -- --go           # urcă tema pe server (rsync), prin alias-ul @live din wp-cli.yml
 ```
+
+**Deploy:** serverul se scrie o singură dată în `wp-cli.yml` (`@live: ssh: host-alias/cale/public_html`); conexiunea
+(user, port, cheie) stă în `~/.ssh/config`. Se urcă doar tema, fără `node_modules`, surse SCSS/JS și configurări.
+Fișierele adăugate direct pe server rămân; `--delete` le șterge (doar când știi că nu e nimic acolo de păstrat).
+Nu se face deploy cu modificări necomise și niciodată fără să i se ceară lui Claude explicit.
 
 DEV vs PROD: cât timp rulează `npm run dev` există fișierul `.vite-hot` și WordPress încarcă de pe Vite.
 Altfel încarcă din `dist/` după `dist/.vite/manifest.json` (`inc/Core/Assets.php`).
