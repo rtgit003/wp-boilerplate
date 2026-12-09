@@ -8,10 +8,12 @@
 
 import '../scss/main.scss';
 import nav from './components/nav.js';
+import deferMedia from './components/defer-media.js';
 
 document.querySelectorAll('[data-module="nav"]').forEach(nav);
+deferMedia();
 
-const modules = import.meta.glob(['./sections/*.js', './components/*.js', './templates/*.js', '!./components/nav.js']);
+const modules = import.meta.glob(['./sections/*.js', './components/*.js', './templates/*.js', '!./components/nav.js', '!./components/defer-media.js']);
 
 document.querySelectorAll('[data-module]').forEach((el) => {
   for (const name of el.dataset.module.split(/\s+/)) {

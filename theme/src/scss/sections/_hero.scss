@@ -13,14 +13,24 @@
     background: $dark;
   }
 
-  &__image {
+  &__image,
+  &__video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: .55;
   }
+
+  &__image { opacity: .55; }
+
+  // Fades in over the photo once it plays (src/js/sections/hero.js).
+  &__video {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+
+  &.has-video &__video { opacity: .55; }
 
   &__inner {
     position: relative;

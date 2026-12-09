@@ -6,7 +6,9 @@ un script care creează tot site-ul în MAMP dintr-o singură comandă.
 - **Temă:** Vite, Bootstrap 5 importat pe bucăți și curățat la build (PurgeCSS), fără jQuery, PHP cu namespace.
 - **Câmpuri:** Secure Custom Fields (SCF), salvate ca JSON în temă.
 - **SEO în temă:** titlu, descriere, canonical, Open Graph, JSON-LD, sitemap. Fără Yoast sau Rank Math.
-- **Viteză:** testat cu Lighthouse pe mobil, la 100 / 100 / 100 / 100 (Performance, Accessibility, Best Practices, SEO).
+- **Viteză:** testat cu Lighthouse pe mobil, la 100 / 100 / 100 / 100 (Performance, Accessibility, Best Practices, SEO),
+  inclusiv pe un demo greu (video în hero, model 3D, animații). Hero cu imagine separată pentru telefon și video care
+  pornește la prima interacțiune; cardurile de sub primul ecran își pot amâna pozele (`'defer' => true`).
 
 ## Site nou
 

@@ -53,6 +53,9 @@ final class Setup {
 		add_image_size( 'hero', 1920, 900, true );
 		add_image_size( 'hero-lg', 1280, 600, true );
 		add_image_size( 'hero-md', 960, 450, true );
+		// Phones: the hero is portrait there, so it gets its own portrait crop (2:3).
+		add_image_size( 'hero-mobile', 720, 1080, true );
+		add_image_size( 'hero-mobile-sm', 480, 720, true );
 	}
 
 	public static function content_width(): void {

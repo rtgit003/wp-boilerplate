@@ -13,10 +13,13 @@ get_header();
 boilerplate_section(
 	'hero',
 	array(
-		'title'  => boilerplate_field( 'hero_title' ) ?: get_bloginfo( 'name' ),
-		'text'   => boilerplate_field( 'hero_text' ) ?: get_bloginfo( 'description' ),
-		'image'  => boilerplate_field( 'hero_image' ),
-		'button' => boilerplate_field( 'hero_button' ),
+		'title'        => boilerplate_field( 'hero_title' ) ?: get_bloginfo( 'name' ),
+		'text'         => boilerplate_field( 'hero_text' ) ?: get_bloginfo( 'description' ),
+		'image'        => boilerplate_field( 'hero_image' ),
+		'image_mobile' => boilerplate_field( 'hero_image_mobile' ),
+		'button'       => boilerplate_field( 'hero_button' ),
+		'video'        => boilerplate_field( 'hero_video' ),
+		'video_small'  => boilerplate_field( 'hero_video_small' ),
 	)
 );
 

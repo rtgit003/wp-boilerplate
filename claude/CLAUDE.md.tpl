@@ -73,7 +73,16 @@ Altfel încarcă din `dist/` după `dist/.vite/manifest.json` (`inc/Core/Assets.
 - Fără slidere grele, fără scripturi externe în `<head>`. Un plugin nou: verifică ce încarcă în front (Query Monitor).
 - O dimensiune nouă de imagine pentru `srcset`: adaugă și variante mai mici cu **aceleași proporții** (ca `hero`, `hero-lg`,
   `hero-md`); WordPress pune în `srcset` doar dimensiunile cu proporții identice.
-- Video de fundal: pornește la prima interacțiune, nu singur după încărcare; altfel devine el LCP-ul, cu secunde mai târziu.
+- **La fiecare design nou: `npm run lighthouse` pe prima pagină și pe o pagină interioară.** Scorul depinde de design
+  (poza principală, fonturi, scripturi externe), nu doar de temă.
+- **Imaginea din primul ecran nu se amână niciodată.** Doar cardurile *sigur* aflate sub primul ecran primesc
+  `'defer' => true` (`template-parts/components/card.php`); așa nu concurează cu poza principală pe conexiuni lente.
+  Pozele din carduri au oricum `fetchpriority="low"`.
+- **Hero:** pe telefon primește o imagine verticală (`hero-mobile`, decupată automat din mijloc); dacă subiectul nu e
+  la mijloc, se completează câmpul „Imagine pentru telefon”. Calitatea pozelor hero: `Images::HERO_QUALITY`
+  (70; 55 dacă peste poză e un gradient închis), apoi `wp media regenerate`.
+- Video de fundal (câmpurile hero_video): pornește la prima interacțiune, nu singur după încărcare; altfel devine
+  el LCP-ul, cu secunde mai târziu.
 - Elementele create doar din JS (de ex. `canvas` din three.js) se stilizează prin **clasă**, nu prin etichetă: PurgeCSS
   șterge selectorii de etichete care nu apar în PHP/JS.
 

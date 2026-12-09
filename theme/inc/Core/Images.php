@@ -16,9 +16,22 @@ defined( 'ABSPATH' ) || exit;
 
 final class Images {
 
+	/** WebP quality for most sizes. */
+	public const QUALITY = 80;
+
+	/**
+	 * WebP quality for the hero sizes (the page's LCP image). 70 is safe for any design;
+	 * with a dark overlay or text over the photo, 55 is not noticeable and saves ~half.
+	 * Regenerate after changing it: wp media regenerate --image_size=hero-lg (etc.).
+	 */
+	public const HERO_QUALITY = 70;
+
+	/** Sizes that get HERO_QUALITY (inc/Core/Setup.php). */
+	private const HERO_SIZES = array( array( 1920, 900 ), array( 1280, 600 ), array( 960, 450 ), array( 720, 1080 ), array( 480, 720 ) );
+
 	public static function register(): void {
 		add_filter( 'image_editor_output_format', array( self::class, 'output_format' ) );
-		add_filter( 'wp_editor_set_quality', static fn(): int => 80 );
+		add_filter( 'wp_editor_set_quality', array( self::class, 'quality' ), 10, 3 );
 		add_filter( 'big_image_size_threshold', static fn(): int => 2560 );
 		add_filter( 'intermediate_image_sizes_advanced', array( self::class, 'drop_unused_sizes' ) );
 	}
@@ -36,6 +49,14 @@ final class Images {
 		$formats['image/jpeg'] = 'image/webp';
 		$formats['image/png']  = 'image/webp';
 		return $formats;
+	}
+
+	/**
+	 * @param array{width?:int,height?:int}|null $size Size being saved.
+	 */
+	public static function quality( int $quality, string $mime_type = '', $size = null ): int {
+		$dims = array( (int) ( $size['width'] ?? 0 ), (int) ( $size['height'] ?? 0 ) );
+		return in_array( $dims, self::HERO_SIZES, true ) ? self::HERO_QUALITY : self::QUALITY;
 	}
 
 	/**

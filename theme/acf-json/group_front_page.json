@@ -36,7 +36,7 @@
             "rows": 3,
             "new_lines": "",
             "wrapper": {
-                "width": "70"
+                "width": "50"
             }
         },
         {
@@ -46,9 +46,45 @@
             "type": "image",
             "return_format": "id",
             "preview_size": "medium",
-            "instructions": "Ideal 1920×900.",
+            "instructions": "Ideal 1920×900. Pe telefon se decupează automat din mijloc.",
             "wrapper": {
-                "width": "30"
+                "width": "25"
+            }
+        },
+        {
+            "key": "field_hero_image_mobile",
+            "label": "Imagine pentru telefon",
+            "name": "hero_image_mobile",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "instructions": "Opțional, verticală (ideal 720×1080). Pune-o când subiectul pozei nu e la mijloc.",
+            "wrapper": {
+                "width": "25"
+            }
+        },
+        {
+            "key": "field_hero_video",
+            "label": "Video de fundal",
+            "name": "hero_video",
+            "type": "file",
+            "return_format": "url",
+            "mime_types": "mp4, webm",
+            "instructions": "Opțional. MP4 fără sunet, 720p, sub 3 MB. Pornește la prima mișcare a vizitatorului; până atunci se vede imaginea.",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_hero_video_small",
+            "label": "Video pentru ecrane mici",
+            "name": "hero_video_small",
+            "type": "file",
+            "return_format": "url",
+            "mime_types": "mp4, webm",
+            "instructions": "Opțional, 540p, sub 1,5 MB.",
+            "wrapper": {
+                "width": "50"
             }
         },
         {
@@ -180,5 +216,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796806859
+    "modified": 1796813752
 }
