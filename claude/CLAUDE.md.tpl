@@ -71,6 +71,11 @@ Altfel încarcă din `dist/` după `dist/.vite/manifest.json` (`inc/Core/Assets.
   Dă întotdeauna `sizes` realist.
 - Fonturi doar locale, `woff2`, declarate în `inc/Core/Fonts.php` (preload doar pentru 1–2 fișiere). Fără Google Fonts.
 - Fără slidere grele, fără scripturi externe în `<head>`. Un plugin nou: verifică ce încarcă în front (Query Monitor).
+- O dimensiune nouă de imagine pentru `srcset`: adaugă și variante mai mici cu **aceleași proporții** (ca `hero`, `hero-lg`,
+  `hero-md`); WordPress pune în `srcset` doar dimensiunile cu proporții identice.
+- Video de fundal: pornește la prima interacțiune, nu singur după încărcare; altfel devine el LCP-ul, cu secunde mai târziu.
+- Elementele create doar din JS (de ex. `canvas` din three.js) se stilizează prin **clasă**, nu prin etichetă: PurgeCSS
+  șterge selectorii de etichete care nu apar în PHP/JS.
 
 ## SEO
 

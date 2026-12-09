@@ -48,7 +48,11 @@ final class Setup {
 
 		// Sizes used by boilerplate_image(); WordPress builds srcset from all of them.
 		add_image_size( 'card', 640, 400, true );
+		// Hero: same 32:15 ratio at every width, so srcset can offer the smaller ones
+		// (WordPress lists only sizes with the same proportions as the one requested).
 		add_image_size( 'hero', 1920, 900, true );
+		add_image_size( 'hero-lg', 1280, 600, true );
+		add_image_size( 'hero-md', 960, 450, true );
 	}
 
 	public static function content_width(): void {

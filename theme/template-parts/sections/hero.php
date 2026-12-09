@@ -20,7 +20,8 @@ if ( ! $title ) {
 ?>
 <section class="section-hero<?php echo $image ? ' section-hero--image' : ''; ?>">
 	<?php if ( $image ) : ?>
-		<?php echo boilerplate_image( $image, 'hero', array( 'class' => 'section-hero__image', 'alt' => '', 'sizes' => '100vw' ), true ); // phpcs:ignore WordPress.Security.EscapeOutput -- LCP image: loads first. ?>
+		<?php // On phones the hero is taller than wide, so the photo (cover) is shown ~1.7× the screen width. ?>
+		<?php echo boilerplate_image( $image, 'hero', array( 'class' => 'section-hero__image', 'alt' => '', 'sizes' => '(max-width: 767px) 170vw, 100vw' ), true ); // phpcs:ignore WordPress.Security.EscapeOutput -- LCP image: loads first. ?>
 	<?php endif; ?>
 	<div class="container section-hero__inner">
 		<h1 class="section-hero__title"><?php echo esc_html( $title ); ?></h1>
