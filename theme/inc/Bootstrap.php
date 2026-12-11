@@ -32,6 +32,7 @@ final class Bootstrap {
 		Seo\Sitemap::class,
 		PostTypes\Registry::class,
 		Forms\ContactForm7::class,
+		Shop\WooCommerce::class,
 		Admin\Plugins::class,
 		Admin\Editor::class,
 		Admin\ThemeDetails::class,

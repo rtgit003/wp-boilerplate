@@ -72,6 +72,14 @@ final class Plugins {
 				'why'   => __( 'Formularele de contact. Tema îi încarcă fișierele doar pe paginile cu formular, îi dă stilurile Bootstrap și oprește mesajele cu prea multe linkuri.', 'boilerplate' ),
 			),
 			array(
+				'name'  => 'WooCommerce',
+				'file'  => array( 'woocommerce/woocommerce.php' ),
+				'slug'  => 'woocommerce',
+				'url'   => 'https://wordpress.org/plugins/woocommerce/',
+				'level' => 'optional',
+				'why'   => __( 'Magazin online: produse, coș, plăți. Doar dacă site-ul vinde. Tema îl detectează singură: îi încarcă fișierele doar pe paginile magazinului, ca restul site-ului să rămână rapid. După instalare: pachetul de limbă al pluginului se actualizează din Panou → Actualizări.', 'boilerplate' ),
+			),
+			array(
 				'name'  => 'SVG Support',
 				'file'  => array( 'svg-support/svg-support.php' ),
 				'slug'  => 'svg-support',

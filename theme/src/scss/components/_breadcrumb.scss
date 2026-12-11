@@ -7,4 +7,10 @@
 
 .breadcrumb {
   margin-bottom: 0;
+
+  // Taller tap target (24px+), as accessibility audits require on touch screens.
+  a {
+    display: inline-block;
+    padding-block: .25rem;
+  }
 }

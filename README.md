@@ -5,6 +5,8 @@ un script care creează tot site-ul în MAMP dintr-o singură comandă.
 
 - **Temă:** Vite, Bootstrap 5 importat pe bucăți și curățat la build (PurgeCSS), fără jQuery, PHP cu namespace.
 - **Câmpuri:** Secure Custom Fields (SCF), salvate ca JSON în temă.
+- **WooCommerce, dacă e instalat:** tema îl detectează singură, îi dă layout-ul ei și îi încarcă fișierele (3 CSS,
+  jQuery, ~7 scripturi, inclusiv sourcebuster.js cu cookie-urile lui) doar pe paginile magazinului.
 - **SEO în temă:** titlu, descriere, canonical, Open Graph, JSON-LD, sitemap. Fără Yoast sau Rank Math.
 - **Viteză:** testat cu Lighthouse pe mobil, la 100 / 100 / 100 / 100 (Performance, Accessibility, Best Practices, SEO),
   inclusiv pe un demo greu (video în hero, model 3D, animații). Hero cu imagine separată pentru telefon și video care

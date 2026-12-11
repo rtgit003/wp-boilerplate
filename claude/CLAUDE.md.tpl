@@ -89,6 +89,10 @@ Altfel încarcă din `dist/` după `dist/.vite/manifest.json` (`inc/Core/Assets.
   la mijloc, se completează câmpul „Imagine pentru telefon”. Calitatea pozelor hero: `Images::HERO_QUALITY`
   (80 implicit; doar pe o pagină grea care nu ajunge la 100 și are gradient închis peste poză: 55–65), apoi
   `wp media regenerate`.
+- **WooCommerce** (dacă e activ): `inc/Shop/WooCommerce.php` îi încarcă CSS-ul și JS-ul doar pe paginile magazinului
+  (magazin, produs, categorie, coș, finalizare, cont, pagini cu bloc/shortcode WooCommerce). O secțiune a temei care
+  arată produse pe altă pagină cere fișierele cu filtrul `{{SLUG}}/woocommerce/load_assets`. Paginile magazinului
+  se randează prin `woocommerce.php` (stiluri: `src/scss/pages/_woocommerce.scss`).
 - Video de fundal (câmpurile hero_video): pornește la prima interacțiune, nu singur după încărcare; altfel devine
   el LCP-ul, cu secunde mai târziu.
 - Elementele create doar din JS (de ex. `canvas` din three.js) se stilizează prin **clasă**, nu prin etichetă: PurgeCSS

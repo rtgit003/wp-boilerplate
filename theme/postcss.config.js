@@ -13,6 +13,9 @@ const SAFELIST = {
     'show', 'collapsing', 'active', 'disabled', 'sticky', 'bypostauthor', 'children',
     /^wp-/, /^align(left|right|center|wide|full|none)$/, /^has-/, /^is-(style|layout|type|position|resized)/,
     /^menu-item/, /^current[-_]/, /^screen-reader/, /^gallery/, /^comment/, /^wpcf7/, 'hidden-fields-container',
+    // WooCommerce markup comes from the plugin's templates, not from the theme.
+    /^woocommerce/, /^wc-/, /^product/, /^price/, /^onsale/, /^single_add_to_cart/, /^button/, /^added/,
+    /^tabs/, /^related/, /^upsells/, /^star-rating/, /^cart/, /^checkout/, /^quantity/, /^stock/, /^in-stock/, /^out-of-stock/,
   ],
   deep: [/^entry-content$/],
 };

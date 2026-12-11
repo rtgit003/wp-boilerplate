@@ -1,0 +1,56 @@
+// woocommerce.php — shop, product categories and single product.
+// WooCommerce brings its own layout CSS; here only spacing and the theme's look.
+
+.page-woocommerce {
+  padding-bottom: $section-spacing-y;
+
+  .page-title,
+  .woocommerce-products-header__title {
+    margin-block: 1rem 1.5rem;
+  }
+
+  // WooCommerce's default olive (#958e09) on white is 2.3–3.4:1; these meet WCAG AA (4.5:1).
+  @at-root body.woocommerce & {
+    :is(.price, .price bdi, .woocommerce-Price-amount) {
+      font-weight: 700;
+      color: $body-color;
+    }
+
+    .price del { font-weight: 400; color: $secondary; opacity: 1; }
+    .price ins { text-decoration: none; }
+
+    .onsale {
+      min-width: 0;
+      min-height: 0;
+      padding: .25rem .65rem;
+      font-size: .75rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: $white;
+      background: $danger;
+      border-radius: 999px;
+    }
+
+    .stock.in-stock { color: shade-color($success, 20%); }
+    .stock.out-of-stock { color: $danger; }
+  }
+
+  // body.woocommerce + .page-woocommerce beats WooCommerce's own `.woocommerce button.button.alt`.
+  @at-root body.woocommerce & :is(a.button, button.button, .single_add_to_cart_button) {
+    padding: .6rem 1.25rem;
+    font-size: $font-size-base;
+    line-height: 1.5;
+    border-radius: $border-radius;
+    font-weight: 600;
+    color: $white;
+    background: $primary;
+    border: 0;
+    transition: background .2s;
+
+    &:hover { color: $white; background: shade-color($primary, 15%); }
+  }
+
+  .woocommerce-tabs .tabs { padding-left: 0; }
+
+  .product_meta { font-size: $small-font-size; color: $secondary; }
+}
